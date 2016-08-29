@@ -52,3 +52,6 @@ Bit of a hack here. Mapwarper runs gdalinfo and then parses corner point data fr
 
     $GDAL_PATH/gdalinfo $INPUT_WARPED_TIF
     $DO_STUFF_TO_PARSE "Lower Left" "Upper Right" 
+
+Note a [less hacky method](https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/lib/misc/gdalinfo.rb#L3) used elsewhere (call into the underlying info API via GDAL Ruby bindings). 
+
