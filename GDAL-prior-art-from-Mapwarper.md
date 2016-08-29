@@ -15,3 +15,10 @@ Collected here: shelling out to GDAL command line tools from Mapwarper. Links le
 
     $GDAL_PATH/gdaltindex -write_absolute_path $OUTPUT_INDEX_SHAPEFILE $INPUT_FOLDER/*.$EXT
 
+[Get a previously warped TIFF's geographical bounding box] 
+(https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L379)
+
+Bit of a hack here. Mapwarper runs gdalinfo and then parses corner point data from stderr. 
+
+    $GDAL_PATH/gdalinfo $INPUT_WARPED_TIF
+    $DO_STUFF_TO_PARSE "Lower Left" "Upper Right" 
