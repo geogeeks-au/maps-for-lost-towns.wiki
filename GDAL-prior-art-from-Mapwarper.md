@@ -21,7 +21,7 @@ TIFF overviews make retrieval of image views at large map scales much faster. Ge
     $GDAL_PATH/gdal_rasterize -i  -burn 17 -b 1 -b 2 -b 3 \ 
     $VECTOR_FILE -l $NAME_OF_VECTOR_FILE_LAYER $TARGET_TIF
 
-This mask gets used in the subsequently created VRT prior to final warping. The value 17 is the NODATA value that Mapwarper has cheekily decided to use for its masking. Could probably do this with true alpha / opacity band support by using JPEG 2000 (or maybe even using GeoTIFF properly). 
+An excellently hinky GDAL command. This mask gets used in the subsequently created VRT prior to final warping. The value 17 is the NODATA value that Mapwarper has cheekily decided to use for its masking. Could probably do this with true alpha / opacity band support by using JPEG 2000 (or maybe even using GeoTIFF properly). 
 
 ### [Create a VRT from an input TIFF, masking and user-submitted GCPs](https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L597)
 
