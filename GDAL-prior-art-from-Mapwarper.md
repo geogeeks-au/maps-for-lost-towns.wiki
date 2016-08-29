@@ -26,13 +26,14 @@ Think this mask file gets used in the subsequent Mapserver config? To be confirm
 [Create a VRT from an input TIFF, masking and user-submitted GCPs]
 (https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L597)
 
-    $GDAL_PATH/gdal_translate -a_srs '+init=epsg:4326' -of VRT $CONVERTED_TIF $VIRTUAL_WARPED.vrt $MAGIC_GCP_STRING
+    $GDAL_PATH/gdal_translate -a_srs '+init=epsg:4326' -of VRT \ 
+    $CONVERTED_TIF $VIRTUAL_WARPED.vrt $MAGIC_GCP_STRING
 
 The $MAGIC_GCP_STRING value is generated using Ruby helper functions on the GCP class. A GCP (Ground Control Point) relates a pixel location in an image (x,y) to a known geographical location (long, lat) or (easting, northing)—in Mapwarper they're all geodetic. The format GDAL uses is via the -gcp command line option: 
 
     -gcp $X, $Y, $LONG, $LAT
 
-Several such options can be present, the $MAGIC_GCP_STRING consists of one for each GCP registered by the Mapwarper user for the uploaded map image. 
+Several such options can be present, the $MAGIC_GCP_STRING consists of one for each GCP registered by the Mapwarper user for the uploaded map image. Here's the [bit of code](https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/gcp.rb#L18).
 
 [Get a previously warped TIFF's geographical bounding box] 
 (https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L379)
