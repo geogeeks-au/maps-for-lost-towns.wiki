@@ -1,1 +1,1 @@
-1. [GDAL Prior Art](https://github.com/geogeeks-au/maps-for-lost-towns/wiki/GDAL-prior-art)
+1. [GDAL Prior Art](GDAL-prior-art)
