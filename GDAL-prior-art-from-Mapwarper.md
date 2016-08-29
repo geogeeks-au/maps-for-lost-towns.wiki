@@ -21,7 +21,7 @@ Collected here: shelling out to GDAL command line tools from Mapwarper. Links le
     $GDAL_PATH/gdal_rasterize -i  -burn 17 -b 1 -b 2 -b 3 \ 
     $VECTOR_FILE -l $NAME_OF_VECTOR_FILE_LAYER $TARGET_TIF
 
-Think this mask file gets used in the subsequent Mapserver config? To be confirmed. 
+Think this mask file gets used in the subsequent Mapserver config? To be confirmed. The value 17 is the NODATA value that Mapwarper has cheekily decided to use for its masking (see masking options on warp later). Could probably do this with true alpha / opacity band support by using JPEG 2000 (or maybe even using GeoTIFF properly). 
 
 [Get a previously warped TIFF's geographical bounding box] 
 (https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L379)
