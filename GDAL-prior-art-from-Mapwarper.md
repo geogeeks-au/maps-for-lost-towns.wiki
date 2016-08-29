@@ -23,6 +23,17 @@ Collected here: shelling out to GDAL command line tools from Mapwarper. Links le
 
 Think this mask file gets used in the subsequent Mapserver config? To be confirmed. The value 17 is the NODATA value that Mapwarper has cheekily decided to use for its masking (see masking options on warp later). Could probably do this with true alpha / opacity band support by using JPEG 2000 (or maybe even using GeoTIFF properly). 
 
+[Create a VRT from an input TIFF, masking and user-submitted GCPs]
+(https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L597)
+
+    $GDAL_PATH/gdal_translate -a_srs '+init=epsg:4326' -of VRT $CONVERTED_TIF $VIRTUAL_WARPED.vrt $MAGIC_GCP_STRING
+
+The $MAGIC_GCP_STRING value is generated using Ruby helper functions on the GCP class. A GCP (Ground Control Point) relates a pixel location in an image (x,y) to a known geographical location (long, lat) or (easting, northing)—in Mapwarper they're all geodetic. The format GDAL uses is via the -gcp command line option: 
+
+    -gcp $X, $Y, $LONG, $LAT
+
+Several such options can be present, the $MAGIC_GCP_STRING consists of one for each GCP registered by the Mapwarper user for the uploaded map image. 
+
 [Get a previously warped TIFF's geographical bounding box] 
 (https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L379)
 
