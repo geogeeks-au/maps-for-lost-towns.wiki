@@ -1,2 +1,2 @@
-1. [GDAL usage in Mapwarper](GDAL-prior-art)
-2. [Mapserver and MapScript usage in Mapwarper](Mapserver-prior-art)
+1. [GDAL usage in Mapwarper](GDAL-usage-in-mapwarper)
+2. [Mapserver and MapScript usage in Mapwarper](Mapserver-and-mapscript-usage-in-mapwarper)
