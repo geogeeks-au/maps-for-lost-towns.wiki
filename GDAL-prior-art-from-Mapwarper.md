@@ -18,7 +18,8 @@ Collected here: shelling out to GDAL command line tools from Mapwarper. Links le
 [Get a raster mask file from an uploaded vector file] 
 (https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L535) [GDAL API reference](http://www.gdal.org/gdal_rasterize.html)
 
-    $GDAL_PATH/gdal_rasterize -i  -burn 17 -b 1 -b 2 -b 3 #{masking_file} -l #{layer} #{masked_src_filename}
+    $GDAL_PATH/gdal_rasterize -i  -burn 17 -b 1 -b 2 -b 3 \ 
+    $VECTOR_FILE -l $NAME_OF_VECTOR_FILE_LAYER $TARGET_TIF
 
 Think this mask file gets used in the subsequent Mapserver config? To be confirmed. 
 
