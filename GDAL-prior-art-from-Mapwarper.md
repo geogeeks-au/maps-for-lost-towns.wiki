@@ -5,8 +5,10 @@ Collected here: shelling out to GDAL command line tools from Mapwarper. Links le
     $GDAL_PATH/gdal_translate $INPUTFILE -outsize $DEST_WIDTH $DESTHEIGHT \ 
     -co COMPRESS=DEFLATE -co PHOTOMETRIC=RGB -co PROFILE=BASELINE $OUTPUT_TIF
 
-### [Add TIFF overviews to a generated TIFF (makes retrieval at large map scales faster)](https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L140)
-    
+### [Add TIFF overviews to a generated TIFF](https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L140)
+
+TIFF overviews make retrieval of image views at large map scales much faster. GeoTIFF is a slow and crappy format made glorious by its ubiquity, interoperability, high quality implementation and non-shit metadata header. 
+
     $GDAL_PATH/gdaladdo -r average $INPUT_TIF 2 4 8 16 32 64
 
 ### [Create a tile index shapefile from a directory containing a bunch of warped rasters](https://github.com/timwaters/mapwarper/blob/2b896f13dd4270c6531b533eb2dd506f93d86b98/app/models/map.rb#L134)
